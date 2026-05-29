@@ -1,5 +1,10 @@
 package com.spring.controller;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -28,5 +33,46 @@ public class StudentController {
 		
 		m.addAttribute("studObj", obj);
 		return "student-info";
+	}
+	
+	@ModelAttribute("framework_list")
+	public List<String> getAllFrameworks(){
+		List<String> list=new ArrayList<>();
+		list.add("Spring Framework");
+		list.add("Bootstrap");
+		list.add("collection Framework");
+		
+		return list;
+		
+	}
+	
+	@ModelAttribute("number_list")
+	public List<Integer> getAllNumbers() {
+		List<Integer> lst=new ArrayList<Integer>();
+		lst.add(1);
+		lst.add(2);
+		lst.add(3);
+		lst.add(4);
+		return lst;
+		
+	}
+	
+	@ModelAttribute("country_list")
+	public Map<String,String> getAllCountries(){
+		Map<String,String> map=new HashMap<String,String>();
+		map.put("MM", "Myanmar");
+		map.put("JP", "Japan");
+		map.put("US", "United States");
+		return map;
+	}
+	
+	@ModelAttribute("skill_list")
+	public Map<String,String> getAllSkills(){
+		Map<String,String> map=new HashMap<String,String>();
+		map.put("hibernate", "Hibernate");
+		map.put("bootstrap", "Bootstrap");
+		map.put("java", "Java");
+		map.put("html", "Html");
+		return map;
 	}
 }
